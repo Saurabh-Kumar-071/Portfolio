@@ -1,5 +1,5 @@
-import type { FC, CSSProperties } from "react";
-import { ExternalLink } from "lucide-react";
+import type { FC } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import { projects } from "../data/portfolio";
 import InterviewPilotVisual from "./visuals/InterviewPilotVisual";
@@ -15,92 +15,81 @@ const projectVisuals: Record<string, FC> = {
 
 export default function Projects() {
   return (
-    <section className="section" id="projects" aria-label="Featured Engineering Projects">
+    <section className="section" id="projects" aria-label="Featured engineering projects">
       <div className="container">
-        <p className="section-label">
-          <span className="section-label__dot" />
-          Featured Projects
-        </p>
-        <h2 className="section-title">What I've been building</h2>
-        <p className="section-subtitle">
-          Key software systems representing my engineering interests — from
-          systems programming in C++ to full-stack web platforms.
-        </p>
+        <div className="section-header">
+          <p className="section-index">
+            <span className="section-index__num">02</span>
+            <span>Selected projects</span>
+          </p>
+          <h2 className="section-title">What I have built</h2>
+          <p className="section-subtitle">
+            Systems software and full-stack platforms covering C++ event loops,
+            AI-assisted interview workflows, and containerized code execution.
+          </p>
+        </div>
 
         <div className="projects__list">
           {projects.map((project, index) => {
             const Visual = projectVisuals[project.id];
+            const statusIsLive = project.status.toLowerCase().includes("live");
             return (
-              <article
-                key={project.id}
-                className={`project-card project-card--${project.id}`}
-                style={
-                  {
-                    "--project-accent": project.accentColor,
-                    "--project-accent-dim": project.accentDim,
-                  } as CSSProperties
-                }
-              >
-                <div className="project-card__visual">
-                  <div className="project-card__visual-inner">
-                    {Visual && <Visual />}
-                  </div>
+              <article key={project.id} className="project-row">
+                <div className="project-row__visual">
+                  {Visual && <Visual />}
                 </div>
 
-                <div className="project-card__content">
-                  <div className="project-card__header">
-                    <span className="project-card__number">
+                <div className="project-row__content">
+                  <div className="project-row__meta">
+                    <span className="project-row__num">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span
-                      className="project-card__status"
-                      style={{
-                        background: project.accentDim,
-                        color: project.accentColor,
-                      }}
+                      className={`project-row__status ${
+                        statusIsLive ? "project-row__status--live" : ""
+                      }`}
                     >
-                      <span className="project-card__status-dot" />
                       {project.status}
                     </span>
                   </div>
 
-                  <h3 className="project-card__name">{project.name}</h3>
-                  <p className="project-card__tagline">{project.tagline}</p>
-                  <p className="project-card__description">
-                    {project.description}
-                  </p>
-
-                  <div className="project-card__tags">
-                    {project.technologies.map((tech) => (
-                      <span key={tech} className="tag tag--hoverable">
-                        {tech}
-                      </span>
-                    ))}
+                  <div className="project-row__heading">
+                    <h3 className="project-row__name">{project.name}</h3>
+                    <p className="project-row__tagline">{project.tagline}</p>
                   </div>
 
-                  <div className="project-card__actions">
+                  <p className="project-row__description">{project.description}</p>
+
+                  <ul className="project-row__tags" aria-label="Technologies used">
+                    {project.technologies.map((tech) => (
+                      <li key={tech} className="tag">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="project-row__actions">
                     <a
                       href={project.repoUrl}
-                      className="btn btn--primary project-card__github-btn"
-                      style={{ background: project.accentColor }}
+                      className="btn btn--primary"
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`View ${project.name} on GitHub`}
+                      aria-label={`View ${project.name} source on GitHub`}
                     >
-                      <GithubIcon size={16} className="project-card__github-icon" />
-                      <span>View on GitHub</span>
-                      <ExternalLink size={13} className="project-card__github-arrow" />
+                      <GithubIcon size={16} />
+                      <span>Source code</span>
                     </a>
 
                     {project.demoUrl ? (
                       <a
                         href={project.demoUrl}
-                        className="btn btn--secondary project-card__demo-btn"
+                        className="btn btn--secondary"
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`Open ${project.name} live deployment`}
                       >
-                        <ExternalLink size={14} />
-                        Live Demo
+                        <span>Live deployment</span>
+                        <ArrowUpRight size={15} strokeWidth={1.5} />
                       </a>
                     ) : null}
                   </div>

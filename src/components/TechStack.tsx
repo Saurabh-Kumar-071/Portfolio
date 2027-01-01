@@ -13,51 +13,54 @@ import {
 import "./TechStack.css";
 
 const techIcons: Record<string, ReactNode> = {
-  "C++": <CppIcon size={16} />,
-  "C++ (C++17)": <CppIcon size={16} />,
-  TypeScript: <TsIcon size={16} />,
-  JavaScript: <JsIcon size={16} />,
-  React: <ReactIcon size={16} />,
-  "Next.js": <NextjsIcon size={16} />,
-  "Next.js 16 (App Router)": <NextjsIcon size={16} />,
-  "Node.js": <NodeIcon size={16} />,
-  MongoDB: <MongoIcon size={16} />,
-  "Linux Systems": <LinuxIcon size={16} />,
-  "Linux CLI & Bash": <LinuxIcon size={16} />,
+  "C++": <CppIcon size={15} />,
+  TypeScript: <TsIcon size={15} />,
+  JavaScript: <JsIcon size={15} />,
+  React: <ReactIcon size={15} />,
+  "Next.js": <NextjsIcon size={15} />,
+  "Node.js": <NodeIcon size={15} />,
+  MongoDB: <MongoIcon size={15} />,
+  "Linux CLI": <LinuxIcon size={15} />,
 };
 
 export default function TechStack() {
   return (
-    <section className="section" id="techstack" aria-label="Technical Toolbox">
+    <section className="section" id="techstack" aria-label="Technical toolbox">
       <div className="container">
-        <p className="section-label">
-          <span className="section-label__dot" />
-          Technical Toolbox
-        </p>
-        <h2 className="section-title">Technologies I work with</h2>
-        <p className="section-subtitle">
-          Languages, systems primitives, backend frameworks, and developer tools
-          applied across my projects and coursework.
-        </p>
+        <div className="section-header">
+          <p className="section-index">
+            <span className="section-index__num">04</span>
+            <span>Tech stack</span>
+          </p>
+          <h2 className="section-title">Tools and fundamentals</h2>
+          <p className="section-subtitle">
+            Languages, Linux networking primitives, backend runtimes, and storage
+            layers used across my projects and coursework.
+          </p>
+        </div>
 
         <div className="tech__grid">
           {techStack.map((category) => (
-            <div key={category.category} className="tech__category">
-              <div className="tech__category-header">
-                <h3 className="tech__category-title">{category.category}</h3>
-                <span className="tech__category-count">{category.items.length}</span>
+            <div key={category.category} className="tech__group">
+              <div className="tech__group-header">
+                <h3 className="tech__group-title">{category.category}</h3>
+                <span className="tech__group-count">{category.items.length}</span>
               </div>
-              <div className="tech__items">
+              <ul className="tech__items">
                 {category.items.map((item) => {
                   const icon = techIcons[item];
                   return (
-                    <span key={item} className="tech__item">
-                      {icon && <span className="tech__item-icon">{icon}</span>}
+                    <li key={item} className="tech__item">
+                      {icon && (
+                        <span className="tech__item-icon" aria-hidden="true">
+                          {icon}
+                        </span>
+                      )}
                       <span>{item}</span>
-                    </span>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
